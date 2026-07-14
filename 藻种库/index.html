@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广东珍藻生物科技 | 工程藻种库总览</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        algae: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        warmGray: {
+                            50: '#fafaf9',
+                            100: '#f5f5f5',
+                            200: '#e0e0e0',
+                            300: '#d6d3d1',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    borderRadius: {
+                        'bento': '1rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f5f5f5;
+        }
+        .bento-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            border-color: #10b981;
+            box-shadow: 0 12px 24px -10px rgba(16, 185, 129, 0.12);
+        }
+        /* Style for microscope fallback view */
+        .microscope-lens {
+            position: relative;
+            background: radial-gradient(circle, #e6f4ea 0%, #dcfce7 70%, #a7f3d0 100%);
+            border: 4px solid #e0e0e0;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="text-warmGray-800 min-h-screen flex flex-col justify-between selection:bg-algae-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-warmGray-200 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-algae-50 border border-algae-500/30 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-algae-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-warmGray-900 tracking-wide">广东珍藻生物科技</h1>
+                    <p class="text-xs text-warmGray-700">工程藻种库技术说明书 · 2026版</p>
+                </div>
+            </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl mx-auto p-4 sm:p-6 w-full space-y-6">
+
+        <!-- Section 1: Hero Strategic Declaration -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Commercial Statement Card (7 cols) -->
+            <div class="lg:col-span-7 bg-white bento-card p-6 rounded-bento flex flex-col justify-between relative overflow-hidden">
+                <div class="space-y-4">
+                    <span class="inline-block px-2.5 py-1 bg-algae-50 border border-algae-500/20 rounded-full text-algae-700 text-xs font-bold uppercase tracking-wider">
+                        关于“珍藻工程藻种”的技术与商业声明
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-warmGray-900 leading-tight">
+                        微藻培养不是简单的<span class="text-algae-600">“种菜”</span>
+                    </h2>
+                    <p class="text-warmGray-700 text-xs sm:text-sm leading-relaxed">
+                        单细胞生物的生长对外部环境的波动具有极高的敏感性。为了保障您的投资安全和培养成功率，广东珍藻工程藻种库提供的不仅是高活性的初代种子，更是我们经过长期工业化筛选、驯化和稳定性测试后的<strong>“工程级应用株”</strong>。
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-warmGray-200">
+                    <div class="space-y-1">
+                        <span class="text-[11px] font-bold text-algae-700 block">⚡ 生理状态</span>
+                        <span class="text-xs text-warmGray-700">对数生长中期（指数生长期）交付，活性极强。</span>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-[11px] font-bold text-algae-700 block">🔬 纯度保障</span>
+                        <span class="text-xs text-warmGray-700">多级平板分离，无野生杂菌与捕食者污染。</span>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-[11px] font-bold text-algae-700 block">📊 活力检测</span>
+                        <span class="text-xs text-warmGray-700">出库前经显微镜检与 OD₆₈₀ 活性质检合格。</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright & Safe boundary (5 cols) -->
+            <div class="lg:col-span-5 bg-white bento-card p-6 rounded-bento flex flex-col justify-between border-l-4 border-l-amber-500">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-amber-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        <span class="text-xs font-bold tracking-wider uppercase">安全与版权边界声明</span>
+                    </div>
+                    <h3 class="text-md font-bold text-warmGray-900">防止技术流失说明</h3>
+                    <p class="text-xs text-warmGray-700 leading-relaxed">
+                        本说明书提供之各项参数仅系<strong>广东珍藻实验室标准扩培工艺规范</strong>。
+                    </p>
+                    <p class="text-xs text-warmGray-700 leading-relaxed">
+                        客户在进行中试或室外大规模工业化生产时，建议配合使用由本公司配套提供的优化专用培养基，以防藻株在常规农用肥料或粗制配方中长期传代培养发生基因退化、污染或性状衰竭。
+                    </p>
+                </div>
+                <div class="mt-4 p-2.5 bg-warmGray-100 rounded-lg flex items-center justify-between text-xs">
+                    <span class="text-warmGray-700 font-medium">购买咨询：0756-6176567</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Core Operation Instructions (收货操作与转接说明) -->
+        <div class="bg-white bento-card p-6 rounded-bento space-y-4">
+            <div class="flex items-center gap-2 text-algae-700">
+                <span class="p-1.5 bg-algae-50 rounded-lg text-sm">🧪</span>
+                <h3 class="text-lg font-bold text-warmGray-900">三、微藻收货与扩培核心操作规范（所有藻种通用）</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Step 1: Handling upon arrival -->
+                <div class="md:col-span-4 p-4 bg-warmGray-100 rounded-xl space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-algae-700 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-algae-500"></span> 1. 藻种转接操作 (无菌条件)
+                    </h4>
+                    <p class="text-xs text-warmGray-700 leading-relaxed">
+                        请客户收到藻种后，<strong>尽量不要放到冰箱冷藏</strong>，应尽快进行转接操作以保证藻类的最大活性：
+                    </p>
+                    <ul class="text-xs text-warmGray-700 list-decimal pl-4 space-y-1">
+                        <li>将转接管内的藻种充分摇匀；</li>
+                        <li>在<strong>超净工作台/无菌条件</strong>下取出藻种；</li>
+                        <li>按照 <strong class="text-algae-600">1:1 ~ 1:3</strong> 的比例加入到无菌培养基中；</li>
+                        <li>密封后置于 <strong>25℃</strong>、<strong>1000-3000 Lux</strong> 持续光照下，光暗周期比 <strong>12h : 12h</strong>，每日人工摇动 <strong>2-3 次</strong>。</li>
+                    </ul>
+                </div>
+
+                <!-- Step 2: Scaling up -->
+                <div class="md:col-span-4 p-4 bg-warmGray-100 rounded-xl space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-algae-700 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-algae-500"></span> 2. 藻液扩培阶段
+                    </h4>
+                    <p class="text-xs text-warmGray-700 leading-relaxed">
+                        待转接培养基中的藻液浓度明显升高、生物量明显增多时，即可着手进行扩培操作：
+                    </p>
+                    <ul class="text-xs text-warmGray-700 list-disc pl-4 space-y-1">
+                        <li>标准扩培比例：<strong>藻液 : 培养基 = 1:5 ~ 1:10</strong>；</li>
+                        <li>具体扩培比例可依当时藻液的实际活性与细胞密度弹性调整；</li>
+                        <li><strong>极度重要</strong>：以上全套转接与扩培操作过程均须严格保持无菌，以防杂菌与野外原生物污染。</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3: Damaged tube compensation policy -->
+                <div class="md:col-span-4 p-4 bg-red-50 border border-red-200/50 rounded-xl space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-red-600 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-red-500"></span> 3. 破损流失与售后处理
+                    </h4>
+                    <p class="text-xs text-warmGray-700 leading-relaxed">
+                        收到藻种后，若发现藻液严重流失、培养管漏液或试管破碎：
+                    </p>
+                    <div class="bg-white/80 p-2.5 rounded border border-red-200 text-[11px] text-warmGray-700 space-y-1.5">
+                        <p class="font-semibold text-red-600">⚠️ 赔付核心凭证：请务必录制开箱视频。</p>
+                        <p>若发现上述运输问题，请<strong>拒收快递</strong>或将开箱照片与视频发送至售后专属邮箱：</p>
+                        <a href="mailto:gzao211217@qq.com" class="font-mono font-bold text-algae-700 block underline hover:text-algae-600">gzao211217@qq.com</a>
+                        <p>核实无误后，我们将在第一时间为您重新补发藻种。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bento Row 3: Strain Filtering Selection -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-bento border border-warmGray-200">
+            <div class="space-y-0.5">
+                <h3 class="text-sm font-bold text-warmGray-900 flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 bg-algae-500 rounded-full"></span>
+                    珍藻 · 工程藻种库
+                </h3>
+                <p class="text-[11px] text-warmGray-700">点击标签按应用维度过滤，查看其培养基、光温条件与工艺留白大纲</p>
+            </div>
+            <div class="flex flex-wrap gap-1 bg-warmGray-100 p-1 rounded-xl">
+                <button onclick="filterStrains('all')" class="filter-tab px-3.5 py-1 rounded-lg text-xs font-bold transition bg-algae-600 text-white" id="tab-all">全选</button>
+                <button onclick="filterStrains('food')" class="filter-tab px-3.5 py-1 rounded-lg text-xs font-bold transition text-warmGray-700 hover:bg-warmGray-200" id="tab-food">🍔 食品/大健康级 (F)</button>
+                <button onclick="filterStrains('agri')" class="filter-tab px-3.5 py-1 rounded-lg text-xs font-bold transition text-warmGray-700 hover:bg-warmGray-200" id="tab-agri">🌱 农业/土壤改良 (A)</button>
+            </div>
+        </div>
+
+        <!-- Bento Row 4: Grid of 8 Strains -->
+        <div id="strains-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Card 01: A-01 蛋白核小球藻 -->
+            <div class="strain-card agri bg-white rounded-bento p-5 flex flex-col justify-between bento-card relative overflow-hidden" data-id="A-01">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-200">🌱 农业用藻</span>
+                        <span class="text-xs font-mono font-bold text-warmGray-700">A-01</span>
+                    </div>
+                    <div class="text-center py-2 flex justify-center">
+                        <div class="w-32 h-32 rounded-full microscope-lens flex items-center justify-center overflow-hidden relative">
+                            <img src="小球藻.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover rounded-full" alt="A-01">
+                            <!-- Fallback SVG micro view -->
+                            <svg class="w-24 h-24 text-algae-600 hidden" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="0.3"/>
+                                <circle cx="50" cy="50" r="26" fill="rgba(16, 185, 129, 0.15)" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="42" cy="45" r="5" fill="currentColor" opacity="0.8"/>
+                                <circle cx="58" cy="56" r="4.5" fill="currentColor" opacity="0.7"/>
+                                <circle cx="62" cy="38" r="3" fill="currentColor" opacity="0.6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-md font-bold text-warmGray-900 flex items-center justify-between">蛋白核小球藻</h4>
+                        <p class="text-xs text-warmGray-700 italic">Auxenochlorella pyrenoidosa</p>
+                        <p class="text-xs text-warmGray-700 mt-2 line-clamp-3">应用范围极广。在农业板块，可提供丰富的活性多糖、有机酸等前驱物，专用于农业微生物肥料制备、土壤改良。</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-warmGray-200 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">最适培养基</span><span class="text-warmGray-900 font-bold">BG11 预混改良型</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">温度 / pH</span><span class="text-warmGray-900 font-bold">25℃ | 7.5 - 8.5</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">生存环境</span><span class="text-emerald-700 font-bold">淡水藻</span></div>
+                    <button onclick="openModal('A-01')" class="w-full mt-2 py-2 bg-warmGray-100 hover:bg-algae-600 hover:text-white text-algae-700 font-bold rounded-lg text-xs transition duration-300">
+                        查看标准扩培与接种框架
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 02: A-02 多变三离藻 -->
+            <div class="strain-card agri bg-white rounded-bento p-5 flex flex-col justify-between bento-card relative overflow-hidden" data-id="A-02">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-200">🌱 农业微生物</span>
+                        <span class="text-xs font-mono font-bold text-warmGray-700">A-02</span>
+                    </div>
+                    <div class="text-center py-2 flex justify-center">
+                        <div class="w-32 h-32 rounded-full microscope-lens flex items-center justify-center overflow-hidden relative">
+                            <img src="多变三离藻.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover rounded-full" alt="A-02">
+                            <svg class="w-24 h-24 text-teal-600 hidden" viewBox="0 0 100 100">
+                                <path d="M15,50 Q25,35 35,50 T55,50 T75,50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/>
+                                <circle cx="15" cy="50" r="4.5" fill="currentColor"/>
+                                <circle cx="23" cy="45" r="5" fill="currentColor"/>
+                                <circle cx="31" cy="48" r="4.5" fill="currentColor"/>
+                                <circle cx="39" cy="52" r="5.5" fill="currentColor"/>
+                                <circle cx="47" cy="46" r="7" fill="currentColor" class="text-emerald-500"/> <!-- Heterocyst -->
+                                <circle cx="55" cy="50" r="4.5" fill="currentColor"/>
+                                <circle cx="63" cy="52" r="5" fill="currentColor"/>
+                                <circle cx="71" cy="47" r="4.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-md font-bold text-warmGray-900 flex items-center justify-between">多变三离藻</h4>
+                        <p class="text-xs text-warmGray-700 italic">Trichormus variabilis</p>
+                        <p class="text-xs text-warmGray-700 mt-2 line-clamp-3">属念珠藻目三离藻属。具备出色的自养固氮与植物生长调节物质分泌能力，是农业部认证的免做毒理学试验的安全微藻之一。</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-warmGray-200 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">最适培养基</span><span class="text-warmGray-900 font-bold">BG-11 无氮改良</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">温度 / pH</span><span class="text-warmGray-900 font-bold">28℃ | 7.5 - 8.5</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">生存环境</span><span class="text-emerald-700 font-bold">淡水藻</span></div>
+                    <button onclick="openModal('A-02')" class="w-full mt-2 py-2 bg-warmGray-100 hover:bg-algae-600 hover:text-white text-algae-700 font-bold rounded-lg text-xs transition duration-300">
+                        查看标准扩培与接种框架
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 03: F-01 蛋白核小球藻 -->
+            <div class="strain-card food bg-white rounded-bento p-5 flex flex-col justify-between bento-card relative overflow-hidden" data-id="F-01">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full border border-blue-200">🍔 食品级</span>
+                        <span class="text-xs font-mono font-bold text-warmGray-700">F-01</span>
+                    </div>
+                    <div class="text-center py-2 flex justify-center">
+                        <div class="w-32 h-32 rounded-full microscope-lens flex items-center justify-center overflow-hidden relative">
+                            <img src="小球藻.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover rounded-full" alt="F-01">
+                            <svg class="w-24 h-24 text-emerald-500 hidden" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="30" fill="rgba(16, 185, 129, 0.2)" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <circle cx="50" cy="50" r="6" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-md font-bold text-warmGray-900 flex items-center justify-between">蛋白核小球藻</h4>
+                        <p class="text-xs text-warmGray-700 italic">Auxenochlorella pyrenoidosa</p>
+                        <p class="text-xs text-warmGray-700 mt-2 line-clamp-3">采用食品级洁净无菌扩培。细胞富含替代高蛋白、优质天然叶绿素与小球藻生长因子（CGF）。主打功能性特殊膳食原料开发。</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-warmGray-200 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">最适培养基</span><span class="text-warmGray-900 font-bold">食品级专用配方</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">温度 / pH</span><span class="text-warmGray-900 font-bold">25℃ | 7.5 - 8.5</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">生存环境</span><span class="text-emerald-700 font-bold">淡水藻</span></div>
+                    <button onclick="openModal('F-01')" class="w-full mt-2 py-2 bg-warmGray-100 hover:bg-algae-600 hover:text-white text-algae-700 font-bold rounded-lg text-xs transition duration-300">
+                        查看标准扩培与接种框架
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 04: F-02 杜氏盐藻 -->
+            <div class="strain-card food bg-white rounded-bento p-5 flex flex-col justify-between bento-card relative overflow-hidden" data-id="F-02">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full border border-blue-200">🍔 食品级</span>
+                        <span class="text-xs font-mono font-bold text-warmGray-700">F-02</span>
+                    </div>
+                    <div class="text-center py-2 flex justify-center">
+                        <div class="w-32 h-32 rounded-full microscope-lens flex items-center justify-center overflow-hidden relative">
+                            <!-- Simulated microscope photography fallback with custom rendering -->
+                            <img src="杜氏盐藻.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover rounded-full" alt="F-02">
+                            <svg class="w-24 h-24 text-amber-500 hidden" viewBox="0 0 100 100">
+                                <path d="M50,20 C42,20 30,30 30,50 C30,70 42,80 50,80 C58,80 70,70 70,50 C70,30 58,20 50,20 Z" fill="rgba(245, 158, 11, 0.15)" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="10" fill="currentColor" opacity="0.8"/>
+                                <!-- Flagella -->
+                                <path d="M46,21 Q35,10 20,15" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M54,21 Q65,10 80,15" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-md font-bold text-warmGray-900 flex items-center justify-between">杜氏盐藻</h4>
+                        <p class="text-xs text-warmGray-700 italic">Dunaliella salina</p>
+                        <p class="text-xs text-warmGray-700 mt-2 line-clamp-3">2009年被卫生部批准为新资源食品。具备耐受极度高盐环境特性，细胞积累大量β-胡萝卜素与糖蛋白，特别适合露天露天低成本开放性生产。</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-warmGray-200 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">最适培养基</span><span class="text-warmGray-900 font-bold">高盐改良型 Dunaliella</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">温度 / pH</span><span class="text-warmGray-900 font-bold">25℃ | 7.5 - 8.5</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">生存环境</span><span class="text-sky-700 font-bold">海水藻 (高盐)</span></div>
+                    <button onclick="openModal('F-02')" class="w-full mt-2 py-2 bg-warmGray-100 hover:bg-algae-600 hover:text-white text-algae-700 font-bold rounded-lg text-xs transition duration-300">
+                        查看标准扩培与接种框架
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 05: F-03 莱茵衣藻 -->
+            <div class="strain-card food bg-white rounded-bento p-5 flex flex-col justify-between bento-card relative overflow-hidden" data-id="F-03">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full border border-blue-200">🍔 食品级</span>
+                        <span class="text-xs font-mono font-bold text-warmGray-700">F-03</span>
+                    </div>
+                    <div class="text-center py-2 flex justify-center">
+                        <div class="w-32 h-32 rounded-full microscope-lens flex items-center justify-center overflow-hidden relative">
+                            <img src="衣藻.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover rounded-full" alt="F-03">
+                            <svg class="w-24 h-24 text-green-500 hidden" viewBox="0 0 100 100">
+                                <path d="M50,15 C43,15 32,25 32,50 C32,70 43,80 50,80 C57,80 68,70 68,50 C68,25 57,15 50,15 Z" fill="rgba(16, 185, 129, 0.15)" stroke="currentColor" stroke-width="2"/>
+                                <path d="M48,16 C38,10 24,12 18,22 M52,16 C62,10 76,12 82,22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="50" cy="50" r="16" fill="currentColor" opacity="0.3"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-md font-bold text-warmGray-900 flex items-center justify-between">莱茵衣藻</h4>
+                        <p class="text-xs text-warmGray-700 italic">Chlamydomonas reinhardtii</p>
+                        <p class="text-xs text-warmGray-700 mt-2 line-clamp-3">2022年5月由卫健委正式批准作为新食品原料。繁殖极快，由于基因组分析基本透彻，在细胞光合、异养和新能源生物制氢等领域扮演关键模式角色。</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-warmGray-200 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">最适培养基</span><span class="text-warmGray-900 font-bold">BG11 / TAP / SE</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">温度 / pH</span><span class="text-warmGray-900 font-bold">25℃ | 7.5 - 8.5</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">生存环境</span><span class="text-emerald-700 font-bold">淡水藻</span></div>
+                    <button onclick="openModal('F-03')" class="w-full mt-2 py-2 bg-warmGray-100 hover:bg-algae-600 hover:text-white text-algae-700 font-bold rounded-lg text-xs transition duration-300">
+                        查看标准扩培与接种框架
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 06: F-04 雨生红球藻 -->
+            <div class="strain-card food bg-white rounded-bento p-5 flex flex-col justify-between bento-card relative overflow-hidden" data-id="F-04">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="px-2 py-0.5 bg-red-50 text-red-700 text-[10px] font-bold rounded-full border border-red-200">🍔食品级</span>
+                        <span class="text-xs font-mono font-bold text-warmGray-700">F-04</span>
+                    </div>
+                    <div class="text-center py-2 flex justify-center">
+                        <div class="w-32 h-32 rounded-full microscope-lens flex items-center justify-center overflow-hidden relative">
+                            <img src="雨生红球藻.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover rounded-full" alt="F-04">
+                            <svg class="w-24 h-24 text-red-600 hidden" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="20" fill="rgba(239, 68, 68, 0.7)"/>
+                                <circle cx="50" cy="50" r="10" fill="#ef4444"/>
+                                <path d="M50,15 L50,28 M50,72 L50,85 M15,50 L28,50 M72,50 L85,50" stroke="currentColor" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-md font-bold text-warmGray-900 flex items-center justify-between">雨生红球藻</h4>
+                        <p class="text-xs text-warmGray-700 italic">Haematococcus pluvialis</p>
+                        <p class="text-xs text-warmGray-700 mt-2 line-clamp-3">大健康与美妆抗衰界的绝对核心。在特定的缺氮或高强度逆境诱导下，能合成积累极高品质的天然强抗氧化活性分子——右旋虾青素。</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-warmGray-200 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">最适培养基</span><span class="text-warmGray-900 font-bold">红球藻改良增殖液</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">温度 / pH</span><span class="text-warmGray-900 font-bold">25℃ | 7.5 - 8.5</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">生存环境</span><span class="text-emerald-700 font-bold">淡水藻</span></div>
+                    <button onclick="openModal('F-04')" class="w-full mt-2 py-2 bg-warmGray-100 hover:bg-algae-600 hover:text-white text-algae-700 font-bold rounded-lg text-xs transition duration-300">
+                        查看标准扩培与接种框架
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 07: F-05 裸藻 -->
+            <div class="strain-card food bg-white rounded-bento p-5 flex flex-col justify-between bento-card relative overflow-hidden" data-id="F-05">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full border border-blue-200">🍔 食品级</span>
+                        <span class="text-xs font-mono font-bold text-warmGray-700">F-05</span>
+                    </div>
+                    <div class="text-center py-2 flex justify-center">
+                        <div class="w-32 h-32 rounded-full microscope-lens flex items-center justify-center overflow-hidden relative">
+                            <img src="纤细裸藻.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover rounded-full" alt="F-05">
+                            <svg class="w-24 h-24 text-lime-500 hidden" viewBox="0 0 100 100">
+                                <path d="M50,15 C40,30 32,45 32,60 C32,75 40,82 50,82 C60,82 68,75 68,60 C68,45 60,30 50,15 Z" fill="rgba(132, 204, 22, 0.15)" stroke="currentColor" stroke-width="2"/>
+                                <path d="M50,15 Q50,0 35,5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="48" cy="28" r="4.5" fill="#ef4444"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-md font-bold text-warmGray-900 flex items-center justify-between">裸藻</h4>
+                        <p class="text-xs text-warmGray-700 italic">Euglena gracilis</p>
+                        <p class="text-xs text-warmGray-700 mt-2 line-clamp-3">2013年被卫健委正式列入新食品原料清单。原生细胞无刚性纤维素壁阻碍，消化吸收率超95%。高纯累积特色β-1,3-葡聚糖（裸藻多糖），免疫价值卓越。</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-warmGray-200 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">最适培养基</span><span class="text-warmGray-900 font-bold">CM / HUT 营养方</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">温度 / pH</span><span class="text-warmGray-900 font-bold">25℃ | 7.5 - 8.5</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">生存环境</span><span class="text-emerald-700 font-bold">淡水藻</span></div>
+                    <button onclick="openModal('F-05')" class="w-full mt-2 py-2 bg-warmGray-100 hover:bg-algae-600 hover:text-white text-algae-700 font-bold rounded-lg text-xs transition duration-300">
+                        查看标准扩培与接种框架
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 08: F-06 发状念珠藻 -->
+            <div class="strain-card food bg-white rounded-bento p-5 flex flex-col justify-between bento-card relative overflow-hidden" data-id="07">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="px-2 py-0.5 bg-purple-50 text-purple-700 text-[10px] font-bold rounded-full border border-purple-200">🧬 生态经济株</span>
+                        <span class="text-xs font-mono font-bold text-warmGray-700">07</span>
+                    </div>
+                    <div class="text-center py-2 flex justify-center">
+                        <div class="w-32 h-32 rounded-full microscope-lens flex items-center justify-center overflow-hidden relative">
+                            <img src="发菜.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover rounded-full" alt="07">
+                            <svg class="w-24 h-24 text-amber-800 hidden" viewBox="0 0 100 100">
+                                <path d="M10,20 Q40,30 20,50 T80,70 T90,90" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                <circle cx="20" cy="50" r="5" fill="currentColor"/>
+                                <circle cx="35" cy="55" r="4" fill="currentColor"/>
+                                <circle cx="50" cy="60" r="4.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-md font-bold text-warmGray-900 flex items-center justify-between">发状念珠藻 (发菜)</h4>
+                        <p class="text-xs text-warmGray-700 italic">Nostoc flagelliforme</p>
+                        <p class="text-xs text-warmGray-700 mt-2 line-clamp-3">珍稀陆生固氮微藻，有优越的耐热耐寒耐旱潜能。用于生态食品开发、碳汇固沙治理和高校重大研发专项科研合作展示。</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-warmGray-200 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">最适培养基</span><span class="text-warmGray-900 font-bold">[-]</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">温度 / pH</span><span class="text-warmGray-900 font-bold">[-] | [-]</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-warmGray-700">生存环境</span><span class="text-purple-700 font-bold">陆生/湿润环境</span></div>
+                    <button onclick="openModal('07')" class="w-full mt-2 py-2 bg-warmGray-100 hover:bg-algae-600 hover:text-white text-algae-700 font-bold rounded-lg text-xs transition duration-300">
+                        查看标准扩培与接种框架
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Section 5: Troubleshooting (三、微藻扩培过程常见异常诊断表) -->
+        <div id="view-troubleshoot" class="bg-white bento-card p-6 rounded-bento space-y-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2 text-red-600">
+                    <span class="p-1.5 bg-red-50 rounded-lg text-sm">🩹</span>
+                    <h3 class="text-lg font-bold text-warmGray-900">微藻扩培过程常见异常诊断及应对指南</h3>
+                </div>
+                <span class="text-xs text-warmGray-700 font-semibold">诊断预案库</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="border-b border-warmGray-200 bg-warmGray-100 text-warmGray-700 font-bold">
+                            <th class="p-3">异常现象</th>
+                            <th class="p-3">可能的生物学原因</th>
+                            <th class="p-3">应急处理措施</th>
+                            <th class="p-3">广东珍藻技术支持服务</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-warmGray-100 text-warmGray-700">
+                        <tr class="hover:bg-warmGray-50 transition">
+                            <td class="p-3 font-semibold text-warmGray-900">⚠️ 藻液由绿变黄、活性降低</td>
+                            <td class="p-3">1. 缺特定微量/大量元素<br>2. 光强度过高、光照周期过长导致受抑</td>
+                            <td class="p-3">1. 补加 1/3 剂量的培养基营养原液；<br>2. 适当进行遮阳调理或缩短每日光照时间。</td>
+                            <td class="p-3 text-algae-700 font-medium">提供培养基微调配方改良、微藻营养液补充测试。</td>
+                        </tr>
+                        <tr class="hover:bg-warmGray-50 transition">
+                            <td class="p-3 font-semibold text-warmGray-900">⚠️ 藻液出现粘性挂壁或沉淀</td>
+                            <td class="p-3">1. 溶液 pH 不适宜（产生酸碱沉淀）；<br>2. 藻细胞极度老化，或受逆境胁迫自主分泌粘稠胞外多糖。</td>
+                            <td class="p-3">1. 测定 pH，若超出该藻适宜范围，通入 CO₂ 或加入稀酸液进行微调校准；<br>2. 调高气体传质/搅拌流速，防止池底或死角沉积。</td>
+                            <td class="p-3 text-algae-700 font-medium">若由于长途物流运输导致早期藻种状态不佳，可直接联系补送全新初源藻种。</td>
+                        </tr>
+                        <tr class="hover:bg-warmGray-50 transition">
+                            <td class="p-3 font-semibold text-warmGray-900">⚠️ 镜检发现轮虫、纤毛虫等捕食者</td>
+                            <td class="p-3">1. 接种原水/系统消杀不彻底；<br>2. 开放式或露天中试系统隔离防护失效，带入野生捕食野虫。</td>
+                            <td class="p-3">1. 针对极特定藻株（如钝顶螺旋藻）可上调至其耐受极限高碱 pH 进行选择性灭菌杀虫；<br>2. 若捕食者污染度大无法挽回，应立刻收获废液，并使用漂白粉彻底清洗消杀整个反应管道，重新无菌接种。</td>
+                            <td class="p-3 text-algae-700 font-medium">提供无菌封闭型高透光生物反应器（PBR）中试升级及管路工艺整改。</td>
+                        </tr>
+                        <tr class="hover:bg-warmGray-50 transition">
+                            <td class="p-3 font-semibold text-warmGray-900">⚠️ 藻细胞局部结团沉降</td>
+                            <td class="p-3">1. 水体矿物质硬度过高导致絮凝沉淀；<br>2. 细胞衰变或电解质失衡导致静电自聚。</td>
+                            <td class="p-3">1. 优先使用纯水或蒸馏水进行无菌营养液配置；<br>2. 加大搅拌力度的连续通气速率，避免藻体停滞。</td>
+                            <td class="p-3 text-algae-700 font-medium">提供工业化纯度检测、水产环境因子与微藻生理适应性测定诊断。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Interactive Drawer Modal (Details & Customize SOP) -->
+    <div id="drawer-modal" class="fixed inset-0 z-50 hidden bg-warmGray-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-warmGray-200 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between max-h-[90vh]">
+            <!-- Header -->
+            <div class="p-6 border-b border-warmGray-200 flex justify-between items-center bg-warmGray-50">
+                <div class="flex items-center gap-3">
+                    <span id="modal-badge" class="px-2.5 py-0.5 text-[10px] font-bold rounded-full">标签</span>
+                    <h3 id="modal-title" class="text-base font-bold text-warmGray-900">藻种详情与扩培定制</h3>
+                </div>
+                <button onclick="closeModal()" class="text-warmGray-700 hover:text-warmGray-900 text-xl p-1">&times;</button>
+            </div>
+            <!-- Body -->
+            <div class="p-6 space-y-5 overflow-y-auto text-sm" id="modal-body-content">
+                <!-- Filled dynamically by JavaScript -->
+            </div>
+            <!-- Footer -->
+            <div class="p-4 border-t border-warmGray-200 bg-warmGray-50 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <span class="text-xs text-warmGray-700">技术服务项目：致力于一厂一证、合规性评估、设备工艺匹配</span>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button onclick="closeModal()" class="w-full sm:w-auto px-4 py-2 bg-warmGray-200 hover:bg-warmGray-300 text-warmGray-800 rounded-lg text-xs font-semibold transition">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Toast Message box -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-white border border-algae-500/30 text-warmGray-900 p-4 rounded-xl shadow-lg hidden flex items-center gap-3 max-w-sm">
+        <div class="p-2 bg-algae-50 rounded-lg text-algae-600">💡</div>
+        <div class="text-xs">
+            <h4 class="font-bold text-warmGray-900" id="toast-title">系统通知</h4>
+            <p class="text-warmGray-700 mt-0.5" id="toast-body">成功登记您的咨询倾向！</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-warmGray-200 py-6 px-6 text-center text-xs text-warmGray-700 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2026 珠海光藻生命科学有限公司 & 广东珍藻生物科技有限公司. 保留所有技术专利与说明版权。</p>
+            <p class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 bg-algae-500 rounded-full animate-ping"></span>
+                <span>探索型服务类项目·自然需求收集系统</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Data Scripts -->
+    <script>
+        // Full database representing the 8 selected strains matching the doc verbatim
+        const strainsData = {
+            "A-01": {
+                id: "A-01",
+                badge: "🌱 农业用藻",
+                badgeClass: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+                title: "A-01 蛋白核小球藻",
+                latin: "Auxenochlorella pyrenoidosa",
+                type: "淡水藻",
+                desc: "应用范围极广。在农业板块，可提供丰富的活性多糖、有机酸等前驱物，专用于农业微生物肥料制备、土壤改良。",
+                temp: "25℃",
+                ph: "7.5 - 8.5",
+                light: "1000 - 3000 Lux",
+                adv: "专用于农业微生物肥料制备、土壤改良剂。建议在大棚或露天跑道池，使用改良营养配方控制初始生物量。",
+                svgId: 1,
+                imgUrl: "image_226919.png"
+            },
+            "A-02": {
+                id: "A-02",
+                badge: "🌱 农业微生物",
+                badgeClass: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+                title: "A-02 多变三离藻",
+                latin: "Trichormus variabilis",
+                type: "淡水藻",
+                desc: "属念珠藻目三离藻属。具备出色的自养固氮与植物生长调节物质分泌能力，是农业部认证的免做毒理学试验的安全微藻之一。",
+                temp: "28℃",
+                ph: "7.5 - 8.5",
+                light: "1000 - 3000 Lux",
+                adv: "适用于农业微生物肥料，是农业部认证的免做毒理学试验的微藻之一，有良好的改善土壤物理结构的能力。特别适合固氮肥料项目的工厂化推广共建。",
+                svgId: 3,
+                imgUrl: "image_226be2.png"
+            },
+            "F-01": {
+                id: "F-01",
+                badge: "🍔 食品级",
+                badgeClass: "bg-blue-50 text-blue-700 border border-blue-200",
+                title: "F-01 蛋白核小球藻",
+                latin: "Auxenochlorella pyrenoidosa",
+                type: "淡水藻",
+                desc: "采用食品级洁净无菌扩培。细胞富含替代高蛋白、优质天然叶绿素与小球藻生长因子（CGF）。主打功能性特殊膳食原料开发。",
+                temp: "25℃",
+                ph: "7.5 - 8.5",
+                light: "1000 - 3000 Lux",
+                adv: "采用食品级无菌培养技术，富含优质替代蛋白、活性叶绿素及小球藻生长因子（CGF）。针对大健康、口服营养补充剂、高端替代蛋白开发。建议配合密闭式高洁净反应器或发酵系统培养。",
+                svgId: 2,
+                imgUrl: "image_226919.png"
+            },
+            "F-02": {
+                id: "F-02",
+                badge: "🍔 食品级",
+                badgeClass: "bg-blue-50 text-blue-700 border border-blue-200",
+                title: "F-02 杜氏盐藻",
+                latin: "Dunaliella salina",
+                type: "海水藻 (高盐)",
+                desc: "2009年被卫生部批准为新资源食品。具备耐受极度高盐环境特性，细胞积累大量β-胡萝卜素与糖蛋白，特别适合露天露天低成本开放性生产。",
+                temp: "25℃",
+                ph: "7.5 - 8.5",
+                light: "1000 - 3000 Lux",
+                adv: "高含天然色素与抗氧化物。适用于天然色素提取、大健康保健品着色剂、抗氧化化妆品原料。适合高盐碱地区或滩涂露天低成本开发。",
+                svgId: 5,
+                imgUrl: "image_226bc3.png"
+            },
+            "F-03": {
+                id: "F-03",
+                badge: "🍔 食品级",
+                badgeClass: "bg-blue-50 text-blue-700 border border-blue-200",
+                title: "F-03 莱茵衣藻",
+                latin: "Chlamydomonas reinhardtii",
+                type: "淡水藻",
+                desc: "2022年5月由卫健委正式批准作为新食品原料。繁殖极快，由于基因组分析基本透彻，在细胞光合、异养和新能源生物制氢等领域扮演关键模式角色。",
+                temp: "25℃",
+                ph: "7.5 - 8.5",
+                light: "1000 - 3000 Lux",
+                adv: "基因解析高度透彻，自20世纪中叶确立为光合作用、自养异养代谢、生物制氢经典模型。适用于高端食品添加、膳食补充剂及微藻模式机理攻关。",
+                svgId: 4,
+                imgUrl: "image_226919.png"
+            },
+            "F-04": {
+                id: "F-04",
+                badge: "🍔 食品级",
+                badgeClass: "bg-red-50 text-red-700 border border-red-200",
+                title: "F-04 雨生红球藻",
+                latin: "Haematococcus pluvialis",
+                type: "淡水藻",
+                desc: "大健康与美妆抗衰界的绝对核心。在特定的缺氮或高强度逆境诱导下，能合成积累极高品质的天然强抗氧化活性分子——右旋虾青素。",
+                temp: "25℃",
+                ph: "7.5 - 8.5",
+                light: "1000 - 3000 Lux",
+                adv: "高转化率，能在极端环境逆境积累可观的左旋右旋天然超强抗氧化剂——虾青素。主打高端医药、保健品原料、医学护肤品着眼。必须配合封闭式反应器。",
+                svgId: 7,
+                imgUrl: "image_226be2.png"
+            },
+            "F-05": {
+                id: "F-05",
+                badge: "🍔 食品级",
+                badgeClass: "bg-blue-50 text-blue-700 border border-blue-200",
+                title: "F-05 裸藻",
+                latin: "Euglena gracilis",
+                type: "淡水藻",
+                desc: "2013年被卫健委正式列入新食品原料清单。原生细胞无刚性纤维素壁阻碍，消化吸收率超95%。高纯累积特色β-1,3-葡聚糖（裸藻多糖），免疫价值卓越。",
+                temp: "25℃",
+                ph: "7.5 - 8.5",
+                light: "1000 - 3000 Lux",
+                adv: "富含必需氨基酸与特有功能葡聚糖，易于人体或宠物消化吸收。多用于大健康功能性特殊配方、高端婴幼儿膳食营养添加、高端水产生物活性饵料配方。",
+                svgId: 5,
+                imgUrl: "image_226bc3.png"
+            },
+            "07": {
+                id: "07",
+                badge: "🧬 生态经济株",
+                badgeClass: "bg-purple-50 text-purple-700 border border-purple-200",
+                title: "07 发状念珠藻 (发菜)",
+                latin: "Nostoc flagelliforme",
+                type: "淡水藻/陆生湿润环境",
+                desc: "珍稀陆生固氮微藻，有优越的耐热耐寒耐旱潜能。用于生态食品开发、碳汇固沙治理和高校重大研发专项科研合作展示。",
+                temp: "[工艺留白]",
+                ph: "[工艺留白]",
+                light: "[工艺留白]",
+                adv: "经济价值极高，对生态保水和空气固氮提供强大的生理支撑。可作为政府荒漠化防治、高校科研共建平台、陆生固氮微藻研究的核心样板菌株。",
+                svgId: 8,
+                imgUrl: "image_226be2.png"
+            }
+        };
+
+        // Strain filtering
+        function filterStrains(category) {
+            const cards = document.querySelectorAll('.strain-card');
+            const tabs = document.querySelectorAll('.filter-tab');
+            
+            // Toggle tab active state
+            tabs.forEach(t => {
+                t.className = "filter-tab px-3.5 py-1 rounded-lg text-xs font-bold transition text-warmGray-700 hover:bg-warmGray-200";
+            });
+            document.getElementById(`tab-${category}`).className = "filter-tab px-3.5 py-1 rounded-lg text-xs font-bold transition bg-algae-600 text-white";
+
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'flex';
+                } else if (category === 'food') {
+                    card.style.display = card.classList.contains('food') ? 'flex' : 'none';
+                } else if (category === 'agri') {
+                    card.style.display = card.classList.contains('agri') ? 'flex' : 'none';
+                }
+            });
+        }
+
+        // Modal Control
+        function openModal(strainId) {
+            const strain = strainsData[strainId];
+            const modal = document.getElementById('drawer-modal');
+            const badge = document.getElementById('modal-badge');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body-content');
+
+            badge.innerText = strain.badge;
+            badge.className = `px-2.5 py-0.5 text-[10px] font-bold rounded-full ${strain.badgeClass}`;
+            title.innerText = strain.title;
+
+            body.innerHTML = `
+                <div class="space-y-4">
+                    <div class="p-4 bg-warmGray-100 rounded-xl border border-warmGray-200 flex justify-between items-center flex-wrap gap-2">
+                        <div>
+                            <span class="text-[10px] text-warmGray-700 block uppercase font-bold">学名 (Scientific Latin)</span>
+                            <span class="text-xs font-mono text-warmGray-900 italic font-bold">${strain.latin}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-warmGray-700 block uppercase font-bold">藻种库索引编号</span>
+                            <span class="text-xs font-mono text-algae-600 font-bold">${strain.id}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-warmGray-700 block uppercase font-bold">生存水体</span>
+                            <span class="text-xs text-warmGray-900 font-bold">${strain.type}</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-bold text-algae-700 uppercase tracking-wider">🔬 生物学描述与优势优势</h4>
+                        <p class="text-warmGray-700 text-xs leading-relaxed">${strain.desc}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-3 bg-warmGray-100 border border-warmGray-200 rounded-xl space-y-1.5">
+                            <span class="text-xs font-bold text-algae-600">🎯 工艺标准培养参数</span>
+                            <div class="text-xs text-warmGray-700 space-y-1">
+                                <p><span class="text-warmGray-700 font-medium">最佳培养温度：</span>${strain.temp}</p>
+                                <p><span class="text-warmGray-700 font-medium">最佳适宜 pH：</span>${strain.ph}</p>
+                                <p><span class="text-warmGray-700 font-medium">生理光强需求：</span>${strain.light}</p>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-warmGray-100 border border-warmGray-200 rounded-xl space-y-1.5">
+                            <span class="text-xs font-bold text-amber-600">📁 商业生产扩培应用建议</span>
+                            <p class="text-xs text-warmGray-700 leading-relaxed">
+                                ${strain.adv}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('drawer-modal').classList.add('hidden');
+        }
+
+        // Form Inquiry Response
+        function handleInquiry() {
+            closeModal();
+            showToast("登记成功", "我司技术客服专员已收录您的样品及专用培养基调配申请，将尽快与您电联对接。");
+        }
+
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-body').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
